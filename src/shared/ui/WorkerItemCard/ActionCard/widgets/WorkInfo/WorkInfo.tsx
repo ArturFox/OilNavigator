@@ -42,14 +42,14 @@ export function WorkInfo(
                 className={styles["status__jobTitle"]}
                 style={{fontSize: fontSizeJobAndBlockPx}}
             >
-                {job_title} / {block}nbhbuhbuhvuhbuhuhvughv
+                {job_title} / {block}
             </span>
 
             <span
                 className={styles["status__problem"]}
                 style={{fontSize: fontSizeDischargePx}}
             >
-                {discharge}njibnijbibihbihkkbijbibijbibbiubiubuibuibiu
+                Разряд: {discharge}
             </span>
 
         </div>
