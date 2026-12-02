@@ -1,0 +1,48 @@
+@use 'styles/helpers/' as *;
+
+.dontHavePerson {
+    display: flex;
+    justify-content: space-between;
+    gap: 0;
+
+    width: 100%;
+
+    border-bottom: rem(1) solid var(--black);
+}
+
+.dontHavePerson__personInfo {
+    display: flex;
+    gap: rem(10);
+
+    width: 100%;
+}
+
+.dontHavePerson__personInfo-text {
+    color: var(--redAlarm);
+}
+
+.dontHavePerson__blockButton {
+    display: flex;
+    gap: rem(10);
+
+    width: 20%;
+}
+
+.dontHavePerson__blockButton-addPerson {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+
+    color: var(--black);
+    background-color: var(--white);
+
+    border-radius: rem(10);
+    border-top-left-radius: 0;
+    border-bottom-right-radius: 0;
+
+    &:focus-visible {
+        outline: 1px solid var(--textFocusVisible);
+    }
+}
