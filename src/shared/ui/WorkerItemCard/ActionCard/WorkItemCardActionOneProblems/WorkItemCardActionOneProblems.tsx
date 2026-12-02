@@ -27,11 +27,16 @@ export function WorkItemCardActionOneProblems (
     }: WorkItemCardActionOneProblemsProps
 ){
 
-    const [isOpenModalDetail, onIsOpenModalDetail] = useState<boolean>(false);
+    // для открытия модалки
+    const [isOpenModalDetail, setIsOpenModalDetail] = useState<boolean>(false);
 
+    // Если выбрали выбрали пользователя,
+    // то в objectSelectUser.id находится его id
+    // кнопка становиться синего цвета
     const isSelected: boolean = objectSelectUser !== null && objectSelectUser.id !== null
-    ? objectSelectUser.id === id
-    : false;
+        ? objectSelectUser.id === id
+        : false
+    ;
 
     return (
 
@@ -72,6 +77,7 @@ export function WorkItemCardActionOneProblems (
                 />
 
                 <AvailableBlocks
+                    idPerson={id}
                     fontSizeTitle={15}
                     fontSizeBlocks={15}
                     he_can={avalibleBlocks}
@@ -88,6 +94,8 @@ export function WorkItemCardActionOneProblems (
                         ${styles['replaceWorkerItem__selectionButton-button']}
                         ${isSelected && styles["replaceWorkerItem__selectionButton-button--selected"]}
                     `}
+                    // если пользователь уже выбран, то ставим ему null
+                    // если нет, то передаем его id
                     onClick={() => {
 
                         if(isSelected){
@@ -112,7 +120,7 @@ export function WorkItemCardActionOneProblems (
             >
                 <button
                     className={styles["replaceWorkerItem__detailsButton-button"]}
-                    onClick={() => onIsOpenModalDetail(!isOpenModalDetail)}
+                    onClick={() => setIsOpenModalDetail(!isOpenModalDetail)}
                 >
                     Подробнее
                 </button>
@@ -122,7 +130,7 @@ export function WorkItemCardActionOneProblems (
             {isOpenModalDetail && 
                 LayoutFactory.layoutCenterColumn({
                     isOpenModal: isOpenModalDetail,
-                    onIsOpenModal: onIsOpenModalDetail,
+                    onIsOpenModal: setIsOpenModalDetail,
                     children: (
                         ModalFactory.modalCenterDetailed({
                             name: name,

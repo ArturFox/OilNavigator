@@ -23,7 +23,10 @@ export class WorkItemCardFactory {
     }
 
     static workItemCardActionOneProblems(props: WorkItemCardActionOneProblemsProps) {
-        return createElement(WorkItemCardActionOneProblems, props);
+        return createElement(WorkItemCardActionOneProblems, {
+            ...props,
+            key: props.id
+        });
     }
 
 }

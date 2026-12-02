@@ -12,6 +12,8 @@ export interface AvailableBlocksProps {
     paddingRightPx?: number;
 
     widthPercent: number;
+
+    idPerson: string;
 }
 
 export function AvailableBlocks (
@@ -24,7 +26,8 @@ export function AvailableBlocks (
         paddingLeftPx = 0,
         paddingRightPx = 0,
 
-        widthPercent
+        widthPercent,
+        idPerson
     }: AvailableBlocksProps
 ){
     return (
@@ -44,24 +47,25 @@ export function AvailableBlocks (
                 className={styles["availableBlocks__heCanTitle"]}
                 style={{fontSize: fontSizeTitle}}
             >
-                Доп. блоки:bhbhbhj
+                Доп. блоки:
             </span>
 
             <div
                 className={styles["availableBlocks__heCanBlock"]}
             >
-                {he_can?.map((block) => {
+                {he_can?.map((block, index) => {
 
                     return(
 
                         <span
+                            key={`${idPerson}-${block}-${index}`}
                             className={`
                                 ${styles["availableBlocks__heCan"]}    
                             `}
                             style={{fontSize: fontSizeBlocks}}
                         >
 
-                            {block}fffff
+                            {block}
                             
                         </span>
 

@@ -4,14 +4,22 @@ import styles from './CurrentWorkerCardWithProblems.module.scss';
 export function CurrentWorkerCardWithProblems (
     {
         id,
+
         name,
         surname,
         otherSurname,
+
+        numberBrigade,
+
         block,
         jobTitle,
-        numberBrigade,
-        onIsOpenModalDetail,
+        //discharge,
+        //avalibleBlocks,
+
         objectSelectUser,
+
+        setIsOpenModalDetail,
+
         redAlarm,
         yellowAlarm
     }: CurrentWorkerCardWithProblemsProps
@@ -82,7 +90,7 @@ export function CurrentWorkerCardWithProblems (
 
                         <button
                             className={`${styles["leftCard__acceptButton"]}`}
-                            onClick={() => onIsOpenModalDetail(true)}
+                            onClick={() => setIsOpenModalDetail(true)}
                         >
                             Подробнее
                         </button>

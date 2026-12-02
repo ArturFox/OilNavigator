@@ -4,14 +4,18 @@ type ObjectSelectUser = {
 
 type CurrentWorker = {
     id: string;
+
     name: string;
     surname: string;
     otherSurname: string;
+
     numberBrigade: number | null;
+
     jobTitle: string;
     block: string;
     discharge: number;
     avalibleBlocks: string[];
+    
     redAlarm: string[];
     yellowAlarm: string[];
 }

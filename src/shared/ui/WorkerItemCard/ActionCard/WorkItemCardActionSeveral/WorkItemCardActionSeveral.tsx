@@ -75,6 +75,7 @@ export function WorkItemCardActionSeveral(
                                 fontSizeBlocks={15}
                                 he_can={person.avalibleBlocks}
                                 widthPercent={35}
+                                idPerson={person.id}
                             />
                         </div>
 

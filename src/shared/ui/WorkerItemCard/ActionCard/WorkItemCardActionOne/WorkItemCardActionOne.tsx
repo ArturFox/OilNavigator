@@ -24,11 +24,16 @@ export function WorkItemCardActionOne (
     }: WorkItemCardActionOneProps
 ){
 
-    const [isOpenModalDetail, onIsOpenModalDetail] = useState<boolean>(false);
+    // для открытия модалки
+    const [isOpenModalDetail, setIsOpenModalDetail] = useState<boolean>(false);
 
+    // Если выбрали выбрали пользователя,
+    // то в objectSelectUser.id находится его id
+    // кнопка становиться синего цвета
     const isSelected: boolean = objectSelectUser !== null && objectSelectUser.id !== null
-    ? objectSelectUser.id === id
-    : false;
+        ? objectSelectUser.id === id
+        : false
+    ;
 
     return (
 
@@ -69,6 +74,7 @@ export function WorkItemCardActionOne (
                     fontSizeBlocks={15}
                     he_can={avalibleBlocks}
                     widthPercent={35}
+                    idPerson={id}
                 />
 
             </div>
@@ -105,7 +111,7 @@ export function WorkItemCardActionOne (
             >
                 <button
                     className={styles["replaceWorkerItem__detailsButton-button"]}
-                    onClick={() => onIsOpenModalDetail(!isOpenModalDetail)}
+                    onClick={() => setIsOpenModalDetail(!isOpenModalDetail)}
                 >
                     Подробнее
                 </button>
@@ -115,7 +121,7 @@ export function WorkItemCardActionOne (
             {isOpenModalDetail && 
                 LayoutFactory.layoutCenterColumn({
                     isOpenModal: isOpenModalDetail,
-                    onIsOpenModal: onIsOpenModalDetail,
+                    onIsOpenModal: setIsOpenModalDetail,
                     children: (
                         ModalFactory.modalCenterDetailed({
                             name: name,

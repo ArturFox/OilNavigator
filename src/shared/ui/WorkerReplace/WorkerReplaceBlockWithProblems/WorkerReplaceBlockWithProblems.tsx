@@ -13,7 +13,7 @@ export function WorkerReplaceBlockWithProblems (
     }:WorkerReplaceBlockWithProblemsProps
 ) {
 
-    const [isOpenModalDetail, onIsOpenModalDetail] = useState<boolean>(false);
+    const [isOpenModalDetail, setIsOpenModalDetail] = useState<boolean>(false);
 
     return(
 
@@ -25,33 +25,44 @@ export function WorkerReplaceBlockWithProblems (
             
             <CurrentWorkerCardWithProblems
                 id={currentWorker?.id ?? null}
+
                 name={currentWorker?.name ?? null}
                 surname={currentWorker?.surname ?? null}
                 otherSurname={currentWorker?.otherSurname ?? null}
+
                 numberBrigade={currentWorker?.numberBrigade ?? null}
+
                 jobTitle={currentWorker?.jobTitle ?? null}
                 block={currentWorker?.block ?? null}
                 discharge={currentWorker?.discharge ?? null}
                 avalibleBlocks={currentWorker?.avalibleBlocks ?? null}
-                onIsOpenModalDetail={onIsOpenModalDetail}
+
                 redAlarm={currentWorker?.redAlarm ?? []}
                 yellowAlarm={currentWorker?.yellowAlarm ?? []}
+
+                setIsOpenModalDetail={setIsOpenModalDetail}
 
                 objectSelectUser={newWorker?.objectSelectUser ?? null}
             />
              
             <NewWorkerCardWithProblems
                 id={newWorker?.id ?? null}
+
                 name={newWorker?.name ?? null}
                 surname={newWorker?.surname ?? null}
                 otherSurname={newWorker?.otherSurname ?? null}
+
                 numberBrigade={newWorker?.numberBrigade ?? null}
+
                 jobTitle={newWorker?.jobTitle ?? null}
                 block={newWorker?.block ?? null}
                 discharge={newWorker?.discharge ?? null}
                 avalibleBlocks={newWorker?.avalibleBlocks ?? null}
+
                 objectSelectUser={newWorker?.objectSelectUser ?? null}
+
                 setApply={newWorker?.setApply ?? (() => {})}
+                
                 redAlarm={newWorker?.redAlarm ?? []}
                 yellowAlarm={newWorker?.yellowAlarm ?? []}
             />
@@ -59,7 +70,7 @@ export function WorkerReplaceBlockWithProblems (
             {(isOpenModalDetail && currentWorker ) && 
                 LayoutFactory.layoutCenterColumn({
                     isOpenModal: isOpenModalDetail,
-                    onIsOpenModal: onIsOpenModalDetail,
+                    onIsOpenModal: setIsOpenModalDetail,
                     children: (
                         ModalFactory.modalCenterDetailed({
                             name: currentWorker.name,
