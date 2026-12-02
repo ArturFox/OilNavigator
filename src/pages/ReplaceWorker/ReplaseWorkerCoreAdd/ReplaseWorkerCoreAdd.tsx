@@ -19,9 +19,8 @@ export function ReplaseWorkerCoreAdd () {
     const [searchParams] = useSearchParams();
 
     const brigadeIdParam: string | null = searchParams.get("brigadeId");
-    const isCorePageParam: boolean = searchParams.get("isCorePage") === "true";
 
-    if (!brigadeIdParam || !isCorePageParam) {
+    if (!brigadeIdParam) {
         return <div>Некорректные параметры страницы</div>;
     }
 
