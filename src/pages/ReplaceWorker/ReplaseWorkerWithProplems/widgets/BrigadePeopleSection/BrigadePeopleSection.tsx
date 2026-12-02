@@ -1,31 +1,29 @@
-import type { Persons } from '@/entities/persons/types/persons.dto';
 import { WorkItemCardFactory } from '@/shared/ui/WorkerItemCard/WorkItemCardFactory';
 import styles from './BrigadePeopleSection.module.scss';
+import type { BrigadePeopleSectionProps } from '@/pages/ReplaceWorker/ReplaseWorkerWithProplems/widgets/BrigadePeopleSection/types/typesBrigadePeopleSection';
 
-type IdSelectedUser = {
-    id: string;
-};
+export function BrigadePeopleSection(
+    {
 
-interface Props {
-    personIdParam: string | null
-    brigade: {
-        brigadeId: string;
-        people: Persons[];
-    };
-    brigadeName: string;
-    selectNewWorker: IdSelectedUser | null;
-    setSelectNewWorker: React.Dispatch<
-        React.SetStateAction<IdSelectedUser| null>
-    >;
-}
+        // массив людей бригады
+        brigade,
 
-export function BrigadePeopleSection({
-    brigade,
-    brigadeName,
-    selectNewWorker,
-    setSelectNewWorker,
-    personIdParam
-}: Props) {
+        // навзание бригады
+        brigadeName,
+
+        // нужен id пользователя которого меняют
+        // чтобы убрать его из списка (на кого будут менять)
+        // менять себя на себя не коректно
+        personIdParam,
+
+        // передает в каточку get и set чтобы
+        // когда пользователь нажал в карточке свой кнопку применить 
+        // кнопка стала синяя и id пользователя перешло в это состояниее get
+        selectNewWorker,
+        setSelectNewWorker,
+        
+    }: BrigadePeopleSectionProps
+) {
 
     return (
 

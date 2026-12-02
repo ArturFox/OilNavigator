@@ -1,8 +1,9 @@
 import type { Persons } from "@/entities/persons/types/persons.dto";
 import type { SortShiftDay } from "@/entities/shifts/types/shifts.dto";
 import { supabase } from "@/shared/api/supabase/client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 
 type IdSelectedUser = {
     id: string;
@@ -14,9 +15,9 @@ interface Props {
     shiftsToday: SortShiftDay | null;
     isLoading: boolean;
     brigadeIdParam: string | null;
-    personId: string | null;
+    personIdParam: string | null;
     dateStore: string;
-    refetchData: () => void;
+    refetchData: () => Promise<void>;
 
 }
 
@@ -26,7 +27,7 @@ export function useSelectedWorkerReplace (
         shiftsToday,
         isLoading,
         brigadeIdParam,
-        personId,
+        personIdParam,
         dateStore,
         refetchData
     }: Props
@@ -34,31 +35,24 @@ export function useSelectedWorkerReplace (
 
     const navigate = useNavigate();
 
+    // Состояние для того чтобы когда пользователь нажал кнопку применить
+    // для замены, экран стал полутемным показав что идет процес замены
     const [isLoadingReplacePerson, setIsLoadingReplacePerson] = useState<boolean>(false);
+
+    // защита от вызовов при API вызове
+    const isRequestSent = useRef(false);
 
     // состояние где хранится id человека 
     // на которого кликнул пользователь
     const [isSelectedNewWorker, setIsSelectedNewWorker] = useState<IdSelectedUser | null>(null);
 
+    // Передаем в WorkerReplaceBlockWithProblems
+    // когда пользователь выбрал оператора который будет заменять
+    // то открывается доступ к кнопки применить и при нажатии на нее меняется это состоянии 
     const [apply, setApply] = useState<boolean>(false);
 
-    // Пока данные загружаются или отсутствуют,
-    // не выполняем дальнейшие вычисления
-    if (
-        isLoading ||
-        !currentWorkerWithProblems ||
-        !shiftsToday
-    ) {
-        return {
-            currentWorkerObj: null,
-            newWorkerObj: null,
-            isLoadingReplacePerson,
-            isSelectedNewWorker,
-            setIsSelectedNewWorker
-        };
-    }
-
-    const currentWorkerObj = currentWorkerWithProblems
+    // Текущий сотрудник, которого меняют
+    const currentWorkerObj = !isLoading && currentWorkerWithProblems
         ? {
             id: currentWorkerWithProblems.id,
             name: currentWorkerWithProblems.name,
@@ -121,32 +115,36 @@ export function useSelectedWorkerReplace (
     // personsWithoutBrigade
     // personsRemovedFromBrigade
     // И найдем оператора на которого кликнул пользователь
-    const newWorker: Persons | null = isSelectedNewWorker && shiftsToday
-    ? [
-        ...shiftsToday.shifts.flatMap((shift) => shift.peopleOnThisDay),
-        ...shiftsToday.personsWithoutBrigade,
-        ...shiftsToday.personsRemovedFromBrigade
-    ].find((person) => person.id === isSelectedNewWorker.id) ?? null
-    : null;
+    const newWorker: Persons | null = !isLoading && isSelectedNewWorker && shiftsToday
+        ? [
+            ...shiftsToday.shifts.flatMap((shift) => shift.peopleOnThisDay),
+            ...shiftsToday.personsWithoutBrigade,
+            ...shiftsToday.personsRemovedFromBrigade
+        ].find((person) => person.id === isSelectedNewWorker.id) ?? null
+        : null
+    ;
     
     const newWorkerObj = newWorker
-    ?  {
-            id: newWorker.id,
-            name: newWorker.name,
-            surname: newWorker.surname,
-            otherSurname: newWorker.other_surname,
-            numberBrigade: newWorker.brigade_name?.number_brigade ?? null,
-            jobTitle: newWorker.job_title,
-            block: newWorker.block,
-            discharge: newWorker.discharge,
-            avalibleBlocks: newWorker.he_can ?? [],
-            objectSelectUser: isSelectedNewWorker,
-            setApply: setApply,
-            redAlarm: newWorker.redAlarm ?? [],
-            yellowAlarm: newWorker.yellowAlarm ?? [],
-        }
-    : null;
+        ?  {
+                id: newWorker.id,
+                name: newWorker.name,
+                surname: newWorker.surname,
+                otherSurname: newWorker.other_surname,
+                numberBrigade: newWorker.brigade_name?.number_brigade ?? null,
+                jobTitle: newWorker.job_title,
+                block: newWorker.block,
+                discharge: newWorker.discharge,
+                avalibleBlocks: newWorker.he_can ?? [],
+                objectSelectUser: isSelectedNewWorker,
+                setApply: setApply,
+                redAlarm: newWorker.redAlarm ?? [],
+                yellowAlarm: newWorker.yellowAlarm ?? [],
+            }
+        : null
+    ;
 
+    // при нажатии на кнопку применить в карточке оператора
+    // страница поднимается наверх
     useEffect(() => {
     
         if(!isSelectedNewWorker){
@@ -160,20 +158,23 @@ export function useSelectedWorkerReplace (
 
     }, [isSelectedNewWorker])
 
+    // API запрос, для замены
     useEffect(() => {
-    
+
         if (
-            !apply || 
-            !newWorker || 
-            !brigadeIdParam || 
-            !personId
+            !apply ||
+            !newWorker ||
+            !brigadeIdParam ||
+            isRequestSent.current
         ) {
             return;
         }
 
-        async function updatePersonBrigade (){
+        isRequestSent.current = true;
 
-            if (!newWorker) return;
+        const selectedWorker = newWorker;
+
+        async function updatePersonBrigade() {
 
             try {
 
@@ -183,12 +184,13 @@ export function useSelectedWorkerReplace (
                     .from('person_replacements')
                     .insert({
                         date: dateStore,
-                        person_who_was_replaced_id: personId,
+
+                        person_who_was_replaced_id: personIdParam,
                         person_who_was_replaced_brigade_id: brigadeIdParam,
-                        person_replaced_id: newWorker.id,
-                        person_replaced_brigade_id: newWorker.brigade_id
-                    })
-                ;
+
+                        person_replaced_id: selectedWorker.id,
+                        person_replaced_brigade_id: selectedWorker.brigade_id
+                    });
 
                 if (error) {
                     throw error;
@@ -198,30 +200,38 @@ export function useSelectedWorkerReplace (
 
                 navigate('/');
 
+                toast.success(
+                    'Замена успешно применена'
+                )
+
             } catch (error) {
 
-                console.error(
-                    'Ошибка при добавлении замены:',
-                    error
+                toast.error(
+                    'Ошибка при добавлении замены',
                 );
+
+                console.error(
+                    'Ошибка ',
+                    error
+                )
 
             } finally {
 
                 setIsSelectedNewWorker(null);
                 setIsLoadingReplacePerson(false);
                 setApply(false);
-
+                isRequestSent.current = false;
             }
 
-        };
-    
+        }
+
         updatePersonBrigade();
 
     }, [
         apply,
         newWorker,
         brigadeIdParam,
-        personId,
+        personIdParam,
         dateStore,
         navigate
     ]);
