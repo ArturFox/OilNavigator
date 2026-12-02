@@ -7,10 +7,11 @@ import type { SortShift, SortShiftDay } from "../../../entities/shifts/types/shi
 import type { RootState } from "../../../app/store/store";
 import { useGetPersonReplacementQuery } from "../../../entities/personReplacement/api/getPersonReplacement";
 import { SceletonAdmin } from "./sceleton/SceletonAdmin";
-import { BrigadeDropdown } from "./widgets/BrigadeDropdown/BrigadeDropdown";
 import { sortShiftMap } from "./model/selectorsAdminPage";
 import { useCalendarDays } from "@/pages/Home/adminPage/hooks/useCalendarDays";
 import { CalendarDay } from "@/shared/ui/Calendar/CalendarDay/CalendarDay";
+import { BrigadeStatusCardHead } from "@/shared/ui/BrigadeStatusCard/BrigadeStatusCardHead/BrigadeStatusCardHead";
+import { useBrigadePeopleActions } from "@/pages/Home/adminPage/hooks/useBrigadePeopleActions";
 
 export function AdminHomePage() {
 
@@ -63,6 +64,12 @@ export function AdminHomePage() {
         stringRealDateToday,
         isLoading
     });
+
+    const {
+        changePerson,
+        openModalDetail,
+        addPerson
+    } = useBrigadePeopleActions();
 
     // пока от хуков не придет ответ показываем скелетон
     if (isLoading) {
@@ -124,11 +131,46 @@ export function AdminHomePage() {
 
                 <ul className={styles["main__dropdown"]}>
 
-                    {shiftsWhoWorkToday.map((s) => (
-                        
-                        <BrigadeDropdown
-                            key={s.id} 
-                            shift={s}  
+                    {shiftsWhoWorkToday.map((shift) => (
+
+                        <BrigadeStatusCardHead
+                            key={shift.id}
+
+                            shiftId={shift.id}
+
+                            hasRedAlarm={shift.hasRedAlarm}
+                            hasYellowAlarm={shift.hasYellowAlarm}
+
+                            isPastDate={shift.isPastDate}
+
+                            russianDate={shift.russianDate}
+
+                            shiftStartTime={shift.startTime ?? '--:--'}
+                            shiftEndTime={shift.endTime ?? '--:--'}
+
+                            brigadeName={shift.brigade.name}
+
+                            people={shift.peopleOnThisDay
+    
+                                .map((person) => ({
+                                    id: person.id,
+                                    name: person.name,
+                                    surname: person.surname,
+                                    redAlarm: person.redAlarm,
+                                    yellowAlarm: person.yellowAlarm,
+                                    brigadeId: shift.brigade.id,
+                                    date: shift.date
+                                }))
+                            }
+
+                            changePerson={changePerson}
+                            openModalDetail={openModalDetail}
+
+
+                            howManyWillBePeople={7}
+                            addPerson={addPerson}
+                            brigadeId={shift.brigade.id}
+                            date={shift.date}
                         />
 
                     ))}

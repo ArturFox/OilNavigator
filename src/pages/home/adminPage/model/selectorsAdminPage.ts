@@ -188,7 +188,6 @@ export const createMonthShift = createSelector(
     const todayDateString = `${todayDate.getFullYear()}-${String(todayDate.getMonth()+1).padStart(2,'0')}-${String(todayDate.getDate()).padStart(2,'0')}`;
 
     // создаем дату на 7 дней больше
-    // если в календаре 2026-10-25 то и тут будет такая же дата
     const sevenPlusDays = new Date(
         todayDate.getFullYear(),
         todayDate.getMonth(),
@@ -264,25 +263,27 @@ export const createMonthShift = createSelector(
 
         const normalizedCode = template.code === 'O' ? 'О' : template.code;
 
-        // получаем массив людей из бригады по которой идем
+        // Получаем основной состав бригады, закреплённый начальником установки.
+        // Временные замены не изменяют основной состав(только эту переменную изменим в дальнейшем тут),
+        // после отсутствия человек возвращается в эту бригаду.
         let personsOnThisDay: Persons[] = [...(persons.get(brigade.id) ?? [])];
 
         // Получим все замены именно в этот день и именно для этой бригады по которой сейчас идем
         // replacement.personWhoWasReplacedBrigadeId это ID бригады сотрудника, которого заменяют
         const dayReplacements: PersonReplacementMapper[] = personReplacement.filter(
 
-            (replacement) => {
-              
-              const date = new Date(replacement.date);
+          (replacement) => {
+            
+            const date = new Date(replacement.date);
 
-              const dateString = `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
-              
-              return (
-                dateString === currentDateString &&
-                replacement.personWhoWasReplacedBrigadeId === brigade.id
-              );
+            const dateString = `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+            
+            return (
+              dateString === currentDateString &&
+              replacement.personWhoWasReplacedBrigadeId === brigade.id
+            );
 
-            }
+          }
         );
 
         // Убираем того человека, 
@@ -290,41 +291,33 @@ export const createMonthShift = createSelector(
         // только если найдены замены
         if (dayReplacements.length > 0) {
 
-          personsOnThisDay = personsOnThisDay.filter(
-
-            (person) => !dayReplacements.some( (replacement) => {
-
-              const personNotNull: boolean = replacement.personWhoWasReplacedId !== null;
-
-              const match: boolean =  replacement.personWhoWasReplacedId === person.id;
-
-              if (personNotNull && match) {
-                personsRemovedFromBrigade.push(person);
-              }
-
-              const sum: boolean = personNotNull && match;
-
-              return sum;
-              
-            })
-            
-          );
-
-        }
-
-        // Добавляем тех, 
-        // кто заменяет, 
-        // только если найдены замены
-        if (dayReplacements.length > 0) {
-
           dayReplacements.forEach((replacement) => {
+            
+            const removedPerson: Persons | undefined = personsOnThisDay.find(
+              (person) => person.id === replacement.personWhoWasReplacedId
+            );
 
-            const replacementPerson = [...persons.values()]
+            personsOnThisDay = personsOnThisDay.filter(
+              (person) => person.id !== replacement.personWhoWasReplacedId
+            );
+
+            if (removedPerson) {
+
+              const doYouHaveThisPerson: Persons | undefined = personsRemovedFromBrigade.find((personRemove) => personRemove.id === removedPerson.id);
+
+              if(!doYouHaveThisPerson){
+                personsRemovedFromBrigade.push(removedPerson);
+              }
+              
+            }
+          
+            // Находим заменяющего
+            const replacementPerson: Persons | undefined = [...persons.values()]
               .flat()
-              .find(
-                person => person.id === replacement.personReplacedId
-              );
+              .find((person) => person.id === replacement.personReplacedId)
+            ;
 
+            // Добавляем заменяющего
             if (replacementPerson) {
               personsOnThisDay.push(replacementPerson);
             }
@@ -362,6 +355,13 @@ export const createMonthShift = createSelector(
           personsStatus.some(person => person.yellowAlarm.length > 0)
         ;
 
+        if(currentDateString   === '2026-11-29') {
+          if(brigade.id === '99b0ea4f-10ee-4291-b247-c9acd21d3924'){
+            console.log(`Это personsOnThisDay - ${personsOnThisDay.map((person) => person.name)}`)
+            console.log('---------')
+          }
+        }
+
         shifts.push({
 
           id: `${currentDateString}-${brigade.id}`,
@@ -394,7 +394,7 @@ export const createMonthShift = createSelector(
 
       })
 
-      const dayReplacements = personReplacement.filter((replacement) => {
+      const dayReplacements: PersonReplacementMapper[] = personReplacement.filter((replacement) => {
         const date = new Date(replacement.date);
 
         const dateString = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -417,6 +417,14 @@ export const createMonthShift = createSelector(
       const personsRemovedFromBrigadeCheckProblems: Persons[] = personsRemovedFromBrigade.map((person) =>
         checkPersonProblems(person, currentDateString, sevenPlusDaysString)
       );
+
+      if(currentDateString   === '2026-11-29') {
+          
+            console.log(`Это personsRemovedFromBrigade - ${personsRemovedFromBrigadeCheckProblems.map((person) => person.name)}`)
+            console.log('---------')
+            console.log(`personsWithoutBrigade - ${personsWithoutBrigadeStatus.map((person) => person.name)}`)
+          
+        }
 
       result.push({
         date: currentDateString,
