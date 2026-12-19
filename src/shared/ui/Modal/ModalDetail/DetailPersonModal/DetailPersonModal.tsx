@@ -14,6 +14,7 @@ export function DetailPersonModal({
     job_title,
     block,
     discharge,
+    numberBrigade
 }: DetailedPersonModalProps
 ) {
 
@@ -27,7 +28,9 @@ export function DetailPersonModal({
                 otherSurname={otherSurname}
             />
 
-            <Brigade/>
+            <Brigade
+                numberBrigade={numberBrigade}
+            />
 
             <JobTitle
                 jobTitle={job_title}

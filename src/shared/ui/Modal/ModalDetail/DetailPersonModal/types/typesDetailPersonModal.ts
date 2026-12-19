@@ -6,4 +6,5 @@ export interface DetailedPersonModalProps {
     block: string,
     discharge: number,
     avalibleBlocks: string[];
+    numberBrigade: number | string;
 }

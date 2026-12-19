@@ -1,6 +1,14 @@
 import styles from './Brigade.module.scss';
 
-export function Brigade() {
+interface BrigadeProps {
+    numberBrigade: number | string;
+}
+
+export function Brigade(
+    {
+        numberBrigade
+    }: BrigadeProps
+) {
 
     return (
 
@@ -10,7 +18,12 @@ export function Brigade() {
                 Бригада:
             </h5>
 
-            <span>пока нету</span>
+            <span>
+                {typeof numberBrigade === 'number'
+                    ? `Бригада ${numberBrigade}`
+                    : numberBrigade
+                }
+            </span>
 
         </div>
 
