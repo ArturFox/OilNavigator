@@ -12,6 +12,8 @@ import { CalendarDay } from "@/shared/ui/Calendar/CalendarDay/CalendarDay";
 import { BrigadeStatusCardHead } from "@/shared/ui/BrigadeStatusCard/BrigadeStatusCardHead/BrigadeStatusCardHead";
 import { useBrigadePeopleActions } from "@/pages/Home/adminPage/hooks/useBrigadePeopleActions";
 import { sortShiftMap } from "@/global/schedule/scheduleSelectors";
+import { LayoutFactory } from "@/shared/ui/Layout/LayoutFactory";
+import { DetailPersonModal } from "@/shared/ui/Modal/ModalDetail/DetailPersonModal/DetailPersonModal";
 
 export function AdminHomePage() {
 
@@ -68,8 +70,13 @@ export function AdminHomePage() {
     const {
         changePerson,
         openModalDetail,
-        addPerson
-    } = useBrigadePeopleActions();
+        addPerson,
+        isDetailModalOpen,
+        setIsDetailModalOpen,
+        searchSelectedPerson
+    } = useBrigadePeopleActions({
+        shiftsWhoWorkToday
+    });
 
     // пока от хуков не придет ответ показываем скелетон
     if (isLoading) {
@@ -178,6 +185,26 @@ export function AdminHomePage() {
                 </ul>
 
             </section>
+
+            {(isDetailModalOpen && searchSelectedPerson) && (
+
+                LayoutFactory.layoutCenterColumn({
+                    children: (
+                        <DetailPersonModal
+                            name={searchSelectedPerson.name}
+                            surname={searchSelectedPerson.surname}
+                            otherSurname={searchSelectedPerson.other_surname}
+                            job_title={searchSelectedPerson.job_title}
+                            block={searchSelectedPerson.block}
+                            discharge={searchSelectedPerson.discharge}
+                            avalibleBlocks={searchSelectedPerson.he_can ?? []}
+                            numberBrigade={searchSelectedPerson.brigade_name?.number_brigade ?? 'Бригада не обнаружена'}
+                        />
+                    ),
+                    isOpenModal: isDetailModalOpen,
+                    onIsOpenModal: setIsDetailModalOpen
+                })
+            )}
 
         </main>
     )
