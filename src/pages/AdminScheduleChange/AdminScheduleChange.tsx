@@ -5,12 +5,12 @@ import { useGetPersonReplacementQuery } from "@/entities/personReplacement/api/g
 import { useGetPesonsQuery } from "@/entities/persons/api/getPersons";
 import { useGetShiftsQuery } from "@/entities/shifts/api/getShifts";
 import type { Shift, SortShiftDay } from "@/entities/shifts/types/shifts.dto";
-import { sortShiftMap } from "@/pages/Home/adminPage/model/selectorsAdminPage";
 import { Calendar } from "@/shared/ui/Calendar/Calendar";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import styles from './AdminScheduleChange.module.scss';
 import { uniqueObjectArrSortAdminScheduleChang } from "@/pages/AdminScheduleChange/model/selectorsAdminScheduleChange";
+import { sortShiftMap } from "@/global/schedule/scheduleSelectors";
 
 export function AdminScheduleChange() {
 

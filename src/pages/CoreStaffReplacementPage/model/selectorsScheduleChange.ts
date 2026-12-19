@@ -3,6 +3,7 @@ import { brigadesMapper } from "../../../entities/brigades/model/selectors/mappe
 import type { Brigade } from "../../../entities/brigades/types/brigades.dto";
 import { personsMapper } from "../../../entities/persons/model/selector/selectorPersons";
 import type { Persons } from "../../../entities/persons/types/persons.dto";
+import { NO_BRIGADE } from "@/global/variables/variablesGlobal";
 
 export const brigadeSortArrCoreStaffReplacement = createSelector(
     
@@ -17,7 +18,7 @@ export const brigadeSortArrCoreStaffReplacement = createSelector(
         )
 
         const noBrigadeItem: Brigade = {
-            id: 'no_brigade',
+            id: NO_BRIGADE.id,
             name: 'Без Бригады',
             cycle_start_date: null,
             installation_id: sortBrigades[0]?.installation_id,
@@ -44,7 +45,7 @@ export const peopleMapCoreStaffReplacement = createSelector(
 
         arrSort.forEach((person) => {
 
-            const key = person.brigade_id ?? 'no_brigade';
+            const key = person.brigade_id ?? NO_BRIGADE.id;
 
             if (!map.has(key)) {
 

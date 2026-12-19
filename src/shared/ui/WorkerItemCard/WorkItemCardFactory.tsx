@@ -1,3 +1,5 @@
+import { WorkItemCardActioDublicatenOneProblem } from "@/shared/ui/WorkerItemCard/ActionCard/ WorkItemCardActionDublicateOneProblem/ WorkItemCardActionDublicateOneProblem";
+import type { WorkItemCardActioDublicatenOneProblemProps } from "@/shared/ui/WorkerItemCard/ActionCard/ WorkItemCardActionDublicateOneProblem/types/types WorkItemCardActionDublicateOneProblem";
 import type { WorkItemCardActionEmptyProps } from "@/shared/ui/WorkerItemCard/ActionCard/WorkItemCardActionEmpty/types/typesWorkItemCardActionEmpty";
 import { WorkItemCardActionEmpty } from "@/shared/ui/WorkerItemCard/ActionCard/WorkItemCardActionEmpty/WorkItemCardActionEmpty";
 import type { WorkItemCardActionOneProps } from "@/shared/ui/WorkerItemCard/ActionCard/WorkItemCardActionOne/types/typesWorkItemCardActionOne";
@@ -24,6 +26,13 @@ export class WorkItemCardFactory {
 
     static workItemCardActionOneProblems(props: WorkItemCardActionOneProblemsProps) {
         return createElement(WorkItemCardActionOneProblems, {
+            ...props,
+            key: props.id
+        });
+    }
+
+    static workItemCardActioDublicatenOneProblem(props: WorkItemCardActioDublicatenOneProblemProps) {
+        return createElement(WorkItemCardActioDublicatenOneProblem, {
             ...props,
             key: props.id
         });

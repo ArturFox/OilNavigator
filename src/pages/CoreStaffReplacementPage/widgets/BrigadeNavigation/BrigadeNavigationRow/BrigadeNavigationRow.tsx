@@ -6,6 +6,7 @@ import { ButtonItemExistBrigade } from '@/pages/CoreStaffReplacementPage/widgets
 import { ButtonItemNoBrigade } from '@/pages/CoreStaffReplacementPage/widgets/BrigadeNavigation/widgets/ButtonItemNoBrigade/ButtonItemNoBrigade';
 import { LayoutFactory } from '@/shared/ui/Layout/LayoutFactory';
 import { ModalFactory } from '@/shared/ui/Modal/ModalFactory';
+import { NO_BRIGADE } from '@/global/variables/variablesGlobal';
 
 export function BrigadeNavigationRow (
     {
@@ -48,12 +49,12 @@ export function BrigadeNavigationRow (
 
                     const currentBrigade: boolean = isbrigadeSelectId === brigade.id
 
-                    if (brigade.id === 'no_brigade') {
+                    if (brigade.id === NO_BRIGADE.id) {
 
                         return (
 
                             <ButtonItemNoBrigade
-                                key={'no_brigade'}
+                                key={NO_BRIGADE.id}
                                 currentBrigade={currentBrigade}
                                 setIsBrigadeSelectId={setIsBrigadeSelectId}
                             />

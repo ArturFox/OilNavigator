@@ -1,3 +1,4 @@
+import { NO_BRIGADE } from "@/global/variables/variablesGlobal";
 import React, { useEffect, useState } from "react";
 
 interface UseSwipeProps {
@@ -10,7 +11,7 @@ export function useSwipe({
 
     // Пользователь в компоненте BrigadeNavigationRow 
     // нажимает на бригаду и она записывается в это состояние
-    const [isbrigadeSelectId, setIsbrigadeSelectId] = useState<string>('no_brigade');
+    const [isbrigadeSelectId, setIsbrigadeSelectId] = useState<string>(NO_BRIGADE.id);
 
     useEffect(() => {
 
@@ -19,7 +20,7 @@ export function useSwipe({
         );
 
         if (!isBrigadeExist && brigadesArr.length > 0) {
-            setIsbrigadeSelectId('no_brigade');
+            setIsbrigadeSelectId(NO_BRIGADE.id);
         }
 
     }, [brigadesArr, isbrigadeSelectId]);

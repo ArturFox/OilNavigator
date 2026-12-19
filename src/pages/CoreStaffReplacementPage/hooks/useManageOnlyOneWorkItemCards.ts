@@ -1,3 +1,4 @@
+import { NO_BRIGADE } from "@/global/variables/variablesGlobal";
 import { supabase } from "@/shared/api/supabase/client";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -40,7 +41,7 @@ export function useManageOnlyOneWorkItemCards (
                 const { error } = await supabase
                     .from('persons')
                     .update({
-                        brigade_id: brigadeId === 'no_brigade' ? null : brigadeId,
+                        brigade_id: brigadeId === NO_BRIGADE.id ? null : brigadeId,
                     })
                     .eq('id', personId)
                 ;

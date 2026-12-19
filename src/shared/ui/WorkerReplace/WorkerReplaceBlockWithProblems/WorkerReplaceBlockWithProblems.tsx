@@ -43,6 +43,7 @@ export function WorkerReplaceBlockWithProblems (
                 setIsOpenModalDetail={setIsOpenModalDetail}
 
                 objectSelectUser={newWorker?.objectSelectUser ?? null}
+
             />
              
             <NewWorkerCardWithProblems

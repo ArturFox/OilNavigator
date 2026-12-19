@@ -1,3 +1,4 @@
+import { NO_BRIGADE } from "@/global/variables/variablesGlobal";
 import { supabase } from "@/shared/api/supabase/client";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -44,7 +45,7 @@ export function useManageSeveralWorkItemCards (
                 const { error } = await supabase
                     .from('persons')
                     .update({
-                        brigade_id: isApplymodalReplaceSeveral === 'no_brigade' ? null : isApplymodalReplaceSeveral
+                        brigade_id: isApplymodalReplaceSeveral === NO_BRIGADE.id ? null : isApplymodalReplaceSeveral
                     })
                     .in('id', isListSelectedUsers)
                 ;

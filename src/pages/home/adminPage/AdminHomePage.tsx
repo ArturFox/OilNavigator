@@ -7,11 +7,11 @@ import type { SortShift, SortShiftDay } from "../../../entities/shifts/types/shi
 import type { RootState } from "../../../app/store/store";
 import { useGetPersonReplacementQuery } from "../../../entities/personReplacement/api/getPersonReplacement";
 import { SceletonAdmin } from "./sceleton/SceletonAdmin";
-import { sortShiftMap } from "./model/selectorsAdminPage";
 import { useCalendarDays } from "@/pages/Home/adminPage/hooks/useCalendarDays";
 import { CalendarDay } from "@/shared/ui/Calendar/CalendarDay/CalendarDay";
 import { BrigadeStatusCardHead } from "@/shared/ui/BrigadeStatusCard/BrigadeStatusCardHead/BrigadeStatusCardHead";
 import { useBrigadePeopleActions } from "@/pages/Home/adminPage/hooks/useBrigadePeopleActions";
+import { sortShiftMap } from "@/global/schedule/scheduleSelectors";
 
 export function AdminHomePage() {
 

@@ -1,3 +1,4 @@
+import { NO_BRIGADE } from '@/global/variables/variablesGlobal';
 import styles from './ButtonItemNoBrigade.module.scss';
 
 interface Props {
@@ -23,7 +24,7 @@ export function ButtonItemNoBrigade (
 
             <button
                 onClick={() => {
-                    setIsBrigadeSelectId('no_brigade');
+                    setIsBrigadeSelectId(NO_BRIGADE.id);
                 }}
                 className={`
                     ${styles['buttonItemNoBrigade__button']}

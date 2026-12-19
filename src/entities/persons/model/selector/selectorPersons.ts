@@ -4,6 +4,7 @@ import { createSelector } from "@reduxjs/toolkit";
 import { getPesonsApi } from "../../api/getPersons";
 import type { Persons } from "../../types/persons.dto";
 import { mappperPerson } from "../mapper/personsMapper";
+import { NO_BRIGADE } from "@/global/variables/variablesGlobal";
 
 // получаем данные от апи
 // делаем mapper 
@@ -55,7 +56,7 @@ export const personsMap = createSelector(
 
         arrSort.forEach((person) => {
 
-            const key = person.brigade_id ?? 'no_brigade';
+            const key = person.brigade_id ?? NO_BRIGADE.id;
 
             if (!map.has(key)) {
                 map.set(key, []);

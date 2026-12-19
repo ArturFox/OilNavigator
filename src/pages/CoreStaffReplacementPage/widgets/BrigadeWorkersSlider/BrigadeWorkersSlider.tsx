@@ -4,6 +4,7 @@ import styles from './BrigadeWorkersSlider.module.scss';
 import type { Persons } from "@/entities/persons/types/persons.dto";
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { BrigadeWorkersSliderProps } from "@/pages/CoreStaffReplacementPage/widgets/BrigadeWorkersSlider/types/typesBrigadeWorkersSlider";
+import { NO_BRIGADE } from "@/global/variables/variablesGlobal";
 
 export function BrigadeWorkersSlider(
     {
@@ -90,7 +91,7 @@ export function BrigadeWorkersSlider(
                     const doYouHaveAllPeople: boolean = brigadePeople.length >= 7;
                     const howMatch: number = doYouHaveAllPeople ? 0 : 7 - brigadePeople.length;
                     
-                    if(brigadePeople.length === 0 && brigade.id === 'no_brigade'){
+                    if(brigadePeople.length === 0 && brigade.id === NO_BRIGADE.id){
 
                         return (
 
@@ -118,7 +119,7 @@ export function BrigadeWorkersSlider(
                             className={styles['brigadeWorkersSlider__track-slide']}
                         >
 
-                            {(!doYouHaveAllPeople && brigade.id !== 'no_brigade') &&
+                            {(!doYouHaveAllPeople && brigade.id !== NO_BRIGADE.id) &&
                                 <DontHavePerson
 
                                     howMatch={howMatch}

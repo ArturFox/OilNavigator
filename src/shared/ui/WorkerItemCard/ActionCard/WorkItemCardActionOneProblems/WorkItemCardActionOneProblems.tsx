@@ -10,6 +10,9 @@ import type { WorkItemCardActionOneProblemsProps } from '@/shared/ui/WorkerItemC
 export function WorkItemCardActionOneProblems (
     {
         id,
+        brigadeId,
+        index,
+
         name,
         surname,
         otherSurname,
@@ -33,10 +36,12 @@ export function WorkItemCardActionOneProblems (
     // Если выбрали выбрали пользователя,
     // то в objectSelectUser.id находится его id
     // кнопка становиться синего цвета
-    const isSelected: boolean = objectSelectUser !== null && objectSelectUser.id !== null
-        ? objectSelectUser.id === id
-        : false
-    ;
+    const isSelected: boolean =
+    objectSelectUser !== null
+        ? objectSelectUser.id === id &&
+          objectSelectUser.brigadeId === brigadeId &&
+          objectSelectUser.index === index
+        : false;
 
     return (
 
@@ -97,11 +102,14 @@ export function WorkItemCardActionOneProblems (
                     // если пользователь уже выбран, то ставим ему null
                     // если нет, то передаем его id
                     onClick={() => {
-
-                        if(isSelected){
-                            onObjectSelectUser(null)
-                        }else{
-                            onObjectSelectUser({id: id})
+                        if (isSelected) {
+                            onObjectSelectUser(null);
+                        } else {
+                            onObjectSelectUser({
+                                id: id,
+                                brigadeId: brigadeId,
+                                index: index
+                            });
                         }
                     }}
                 >

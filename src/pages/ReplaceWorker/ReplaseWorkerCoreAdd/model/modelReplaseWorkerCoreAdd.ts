@@ -2,6 +2,7 @@ import { brigadesMapper } from "@/entities/brigades/model/selectors/mapperBrigad
 import type { Brigade } from "@/entities/brigades/types/brigades.dto";
 import { personsMapper } from "@/entities/persons/model/selector/selectorPersons";
 import type { Persons } from "@/entities/persons/types/persons.dto";
+import { NO_BRIGADE } from "@/global/variables/variablesGlobal";
 import { createSelector } from "@reduxjs/toolkit";
 
 interface BrigadesWithPeople {
@@ -45,7 +46,7 @@ export const peopelSortForHisBrigades = createSelector(
         // проходимся по sortBrigades: Brigade[] 
         // и убираем дубликаты brigadeId
         const uniqueBrigadeIds: Set<string> = new Set([
-            'no_brigade',
+            NO_BRIGADE.id,
             ...sortBrigades.map((brigade) => brigade.id)
         ]);
 
@@ -54,7 +55,7 @@ export const peopelSortForHisBrigades = createSelector(
 
             const brigadePeople = people.filter(
                 
-                (person) => brigadeId === 'no_brigade'
+                (person) => brigadeId === NO_BRIGADE.id
                 ? person.brigade_id === null
                 : person.brigade_id === brigadeId
             );

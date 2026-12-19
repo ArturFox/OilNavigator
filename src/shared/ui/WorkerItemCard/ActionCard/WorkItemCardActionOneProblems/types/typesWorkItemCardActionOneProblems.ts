@@ -2,13 +2,19 @@ import type { Dispatch, SetStateAction } from 'react';
 
 type ObjectSelectUser = {
     id: string;
+    brigadeId: string;
+    index: number;
 };
 
 export interface WorkItemCardActionOneProblemsProps {
     id: string;
+    brigadeId: string;
+    index: number;
+
     name: string;
     surname: string;
     otherSurname: string;
+
     job_title: string;
     block: string;
     discharge: number;
