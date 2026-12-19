@@ -4,7 +4,8 @@ import type { Brigade } from "@/entities/brigades/types/brigades.dto";
 import { personsMapper } from "@/entities/persons/model/selector/selectorPersons";
 import type { Persons } from "@/entities/persons/types/persons.dto";
 import type { SortShiftDay } from "@/entities/shifts/types/shifts.dto";
-import { sortShiftMap } from "@/pages/Home/adminPage/model/selectorsAdminPage";
+import { sortShiftMap } from "@/global/schedule/scheduleSelectors";
+import { NO_BRIGADE, PERSON_REPLACED } from "@/global/variables/variablesGlobal";
 import { createSelector } from "@reduxjs/toolkit";
 
 interface BrigadesWithPeople {
@@ -24,16 +25,16 @@ export const brigadesSort = createSelector(
         });
 
         const brigadeWithOutBrigade: Brigade = {
-            id: 'no_brigade',
-            name: 'Без Бригады',
+            id: NO_BRIGADE.id,
+            name: NO_BRIGADE.name,
             cycle_start_date: null,
             installation_id: coreBrigade[0].installation_id,
             number_brigade: 0,
         };
 
         const brigadeReplaced: Brigade = {
-            id: 'personReplaced',
-            name: 'Замененые',
+            id: PERSON_REPLACED.id,
+            name: PERSON_REPLACED.name,
             cycle_start_date: null,
             installation_id: coreBrigade[0].installation_id,
             number_brigade: 0,
@@ -65,49 +66,33 @@ export const brigadesWithPeopleForSelectedDay = createSelector(
 
         if (!shiftsToday) return [];
 
-        const peopleOnSelectedDay: Persons[] = shiftsToday?.shifts.flatMap((shift) => {
-
-            return shift.peopleOnThisDay
-
-        });
-
         // Создаём уникальные ID бригад
         const uniqueBrigadeIds: Set<string> = new Set([
             ...brigades.map((brigade) => brigade.id)
         ]);
 
         const brigadesWithPeople: BrigadesWithPeople[] = [...uniqueBrigadeIds].map((brigadeId) => {
-
             let brigadePeople: Persons[] = [];
 
-            if (brigadeId === 'no_brigade') {
-
+            if (brigadeId === NO_BRIGADE.id) {
                 brigadePeople = shiftsToday.personsWithoutBrigade;
-
-            } else if (brigadeId === 'personReplaced') {
-
+            } else if (brigadeId === PERSON_REPLACED.id) {
                 brigadePeople = shiftsToday.personsRemovedFromBrigade;
-
             } else {
-
-                brigadePeople = peopleOnSelectedDay.filter(
-                    (person) => person.brigade_id === brigadeId
-                );
-
+                brigadePeople = shiftsToday.shifts.find(
+                    (shift) => shift.brigade.id === brigadeId
+                )?.peopleOnThisDay ?? [];
             }
 
             return {
                 brigadeId,
                 people: brigadePeople
             };
-
         });
 
         return brigadesWithPeople;
-        
     }
-
-)
+);
 
 export const filterOptionsSelectorReplaseWorkerWithProplems = createSelector (
 

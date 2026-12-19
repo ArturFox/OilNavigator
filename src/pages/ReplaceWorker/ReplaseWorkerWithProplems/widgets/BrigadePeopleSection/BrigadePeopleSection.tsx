@@ -17,10 +17,12 @@ export function BrigadePeopleSection(
         personIdParam,
 
         // передает в каточку get и set чтобы
-        // когда пользователь нажал в карточке свой кнопку применить 
+        // когда пользователь нажал в по своей карточке кнопку "применить" 
         // кнопка стала синяя и id пользователя перешло в это состояниее get
         selectNewWorker,
         setSelectNewWorker,
+
+        howManyDublicatePerson
         
     }: BrigadePeopleSectionProps
 ) {
@@ -43,26 +45,63 @@ export function BrigadePeopleSection(
 
             {brigade.people
                 .filter((person) => person.id !== personIdParam)
-                .map((person) => (
+                .map((person, index) => {
 
-                WorkItemCardFactory.workItemCardActionOneProblems({
-                    id: person.id,
-                    name: person.name,
-                    surname: person.surname,
-                    otherSurname: person.other_surname,
-                    job_title: person.job_title,
-                    block: person.block,
-                    discharge: person.discharge,
-                    avalibleBlocks: person.he_can ?? [],
+                    const isDublicatePerson =
+                        howManyDublicatePerson > 0 &&
+                        person.id === selectNewWorker?.id &&
+                        brigade.brigadeId === selectNewWorker?.brigadeId &&
+                        index === selectNewWorker?.index
+                    ;
 
-                    objectSelectUser: selectNewWorker,
-                    onObjectSelectUser: setSelectNewWorker,
+                    if (isDublicatePerson) {
+                        return WorkItemCardFactory.workItemCardActioDublicatenOneProblem({
+                            id: person.id,
+                            brigadeId: brigade.brigadeId,
+                            index,
 
-                    redAlarm: person.redAlarm,
-                    yellowAlarm: person.yellowAlarm
-                })
+                            name: person.name,
+                            surname: person.surname,
+                            otherSurname: person.other_surname,
 
-            ))}
+                            job_title: person.job_title,
+                            block: person.block,
+                            discharge: person.discharge,
+                            avalibleBlocks: person.he_can ?? [],
+
+                            objectSelectUser: selectNewWorker,
+                            onObjectSelectUser: setSelectNewWorker,
+
+                            redAlarm: person.redAlarm,
+                            yellowAlarm: person.yellowAlarm,
+
+                            howManyDublicatePerson: howManyDublicatePerson + 1
+                        });
+                    }
+
+                    return WorkItemCardFactory.workItemCardActionOneProblems({
+                        id: person.id,
+                        brigadeId: brigade.brigadeId,
+                        index,
+
+                        name: person.name,
+                        surname: person.surname,
+                        otherSurname: person.other_surname,
+
+                        job_title: person.job_title,
+                        block: person.block,
+                        discharge: person.discharge,
+                        avalibleBlocks: person.he_can ?? [],
+
+                        objectSelectUser: selectNewWorker,
+                        onObjectSelectUser: setSelectNewWorker,
+
+                        redAlarm: person.redAlarm,
+                        yellowAlarm: person.yellowAlarm
+                    });
+
+                }
+            )}
 
         </section>
 

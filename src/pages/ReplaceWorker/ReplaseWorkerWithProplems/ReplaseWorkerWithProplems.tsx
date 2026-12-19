@@ -8,13 +8,17 @@ import { useGetPersonReplacementQuery } from '@/entities/personReplacement/api/g
 import { useGetShiftsQuery } from '@/entities/shifts/api/getShifts';
 import { LayoutFactory } from '@/shared/ui/Layout/LayoutFactory';
 import type {  SortShift, SortShiftDay } from '@/entities/shifts/types/shifts.dto';
-import { sortShiftMap } from '@/pages/Home/adminPage/model/selectorsAdminPage';
 import { BrigadePeopleSection } from '@/pages/ReplaceWorker/ReplaseWorkerWithProplems/widgets/BrigadePeopleSection/BrigadePeopleSection';
 import type { Persons } from '@/entities/persons/types/persons.dto';
 import { useSelectedWorkerReplace } from '@/pages/ReplaceWorker/ReplaseWorkerWithProplems/hooks/useSeletedWorkerReplace';
 import { FiltersFactory } from '@/shared/ui/Filters/FiltersFactory';
 import { brigadesSort, brigadesWithPeopleForSelectedDay, filterOptionsSelectorReplaseWorkerWithProplems } from '@/pages/ReplaceWorker/ReplaseWorkerWithProplems/model/modelReplaseWorkerWithProblems';
 import { useFilteredPeopelSort } from '@/pages/ReplaceWorker/ReplaseWorkerWithProplems/hooks/useFilteredPeopelSort';
+import { ModalApplyDublicatePerson } from '@/shared/ui/Modal/ModalDublicatePerson/ModalApplyDublicatePerson/ModalApplyDublicatePerson';
+import { sortShiftMap } from '@/global/schedule/scheduleSelectors';
+import { NO_BRIGADE, PERSON_REPLACED } from '@/global/variables/variablesGlobal';
+import { useSelectedWorker } from '@/pages/ReplaceWorker/ReplaseWorkerWithProplems/hooks/useSelectedWorker';
+import { useWorkersOnDay } from '@/pages/ReplaceWorker/ReplaseWorkerWithProplems/hooks/useWorkersOnDay';
 
 export function ReplaseWorkerWithProplems () {
 
@@ -88,40 +92,83 @@ export function ReplaseWorkerWithProplems () {
         person => person.id === personIdParam
     ) ?? null;
 
-    // Хук для логики замены сотрудника: формирует объекты текущего и выбранного сотрудников,
-    // управляет выбором сотрудника, применением замены и API-запросом.
+    // 1. Состояния выбранного сотрудника
     const {
-        currentWorkerObj,
-        newWorkerObj,
-        isLoadingReplacePerson,
         isSelectedNewWorker,
         setIsSelectedNewWorker,
-    } = useSelectedWorkerReplace({
-        currentWorkerWithProblems,
+
+        apply,
+        setApply,
+
+        isApplyReplaceDublicatePerson,
+        setIsapplyReplaceDublicatePerson,
+
+    } = useSelectedWorker();
+
+
+    // 2. Получение сотрудников выбранного дня и проверка дубликатов
+    const {
+        newWorker,
+        dublicatePerson,
+        howManyDublicatePerson,
+
+    } = useWorkersOnDay({
         shiftsToday,
         isLoading,
-        refetchData,
-        personIdParam,
+        isSelectedNewWorker,
         brigadeIdParam,
-        dateStore
+    });
+
+
+    // 3. Логика замены сотрудника
+    const {
+
+        currentWorkerObj,
+        newWorkerObj,
+
+        isLoadingReplacePerson,
+
+    } = useSelectedWorkerReplace({
+
+        currentWorkerWithProblems,
+        isLoading,
+
+        newWorker,
+        dublicatePerson,
+        howManyDublicatePerson,
+
+        isSelectedNewWorker,
+        setIsSelectedNewWorker,
+
+        apply,
+        setApply,
+
+        isApplyReplaceDublicatePerson,
+        setIsapplyReplaceDublicatePerson,
+
+        brigadeIdParam,
+        personIdParam,
+        dateStore,
+        refetchData,
+
     });
 
     const {
     
-            filters,
-            setFilters,
-    
-            filteredPeopelSort,
-    
-            isOpenModalFilters,
-            setIsOpenModalFilters,
-    
-            applyFunctionFilters,
-            resetFunctionFilters
-    
-        } = useFilteredPeopelSort({
-            peopelSort
-        })
+        filters,
+        setFilters,
+
+        filteredPeopelSort,
+
+        isOpenModalFilters,
+        setIsOpenModalFilters,
+
+        applyFunctionFilters,
+        resetFunctionFilters
+
+    } = useFilteredPeopelSort({
+        peopelSort
+    })
 
     // Пока загружаются данные API показываем загрузку
     if (isLoading) {
@@ -179,10 +226,10 @@ export function ReplaseWorkerWithProplems () {
             {filteredPeopelSort.map((brigade) => {
 
                 const brigadeName =
-                    brigade.brigadeId === 'personReplaced'
-                        ? 'Замененный человек'
-                        : brigade.brigadeId === 'no_brigade'
-                            ? 'Без бригады'
+                    brigade.brigadeId === PERSON_REPLACED.id
+                        ? PERSON_REPLACED.name
+                        : brigade.brigadeId === NO_BRIGADE.id
+                            ? NO_BRIGADE.name
                             : shiftsToday?.shifts.find(
                                 (shift) => shift.brigade.id === brigade.brigadeId
                             )?.brigade.name ?? '';
@@ -194,13 +241,16 @@ export function ReplaseWorkerWithProplems () {
                         personIdParam={personIdParam}
 
                         brigade={{
-                            people: brigade.people
+                            people: brigade.people,
+                            brigadeId: brigade.brigadeId
                         }}
 
                         brigadeName={brigadeName}
 
                         selectNewWorker={isSelectedNewWorker}
                         setSelectNewWorker={setIsSelectedNewWorker}
+
+                        howManyDublicatePerson={howManyDublicatePerson}
                     />
                 );
             })}
@@ -208,6 +258,19 @@ export function ReplaseWorkerWithProplems () {
             {isLoadingReplacePerson && 
                 LayoutFactory.layoutSimpleBlackBackground({
                     isLoading: isLoadingReplacePerson
+                })
+            }
+
+            {isApplyReplaceDublicatePerson && 
+                LayoutFactory.layoutCenterColumn({
+                    children: (
+                        <ModalApplyDublicatePerson
+                            setApply={setApply}
+                            setCancellation={setIsapplyReplaceDublicatePerson}
+                        />
+                    ),
+                    isOpenModal: isApplyReplaceDublicatePerson,
+                    onIsOpenModal: setIsapplyReplaceDublicatePerson
                 })
             }
 

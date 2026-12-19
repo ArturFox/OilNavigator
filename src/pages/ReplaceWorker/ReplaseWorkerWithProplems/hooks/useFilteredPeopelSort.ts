@@ -25,7 +25,6 @@ export function useFilteredPeopelSort (
     }: Props
 ) {
     
-    console.log(peopelSort)
     // Состояние для открытия модалки фильтра
     const [isOpenModalFilters, setIsOpenModalFilters] = useState<boolean>(false);
 
