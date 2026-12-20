@@ -30,6 +30,8 @@ export function BrigadeWorkersSlider(
 
         // хук useManageOnlyOneWorkItemCards
         setIsApplymodalReplaceOnlyOne,
+        isOpenModalOnlyOne,
+        setIsOpenModalOnlyOne,
 
         // хук useRedirectEmptyCard
         isShouldRedirect,
@@ -148,6 +150,8 @@ export function BrigadeWorkersSlider(
 
                                 // хук useManageOnlyOneWorkItemCards
                                 setIsApplymodalReplaceOnlyOne={setIsApplymodalReplaceOnlyOne}
+                                isOpenModalOnlyOne={isOpenModalOnlyOne}
+                                setIsOpenModalOnlyOne={setIsOpenModalOnlyOne}
 
                                 // Нужен чтобы отображать в модалках список бригад
                                 brigadesIdAndNumbers={brigadesIdAndNumbers}

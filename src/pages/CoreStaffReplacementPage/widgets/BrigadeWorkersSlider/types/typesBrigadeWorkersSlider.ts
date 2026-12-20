@@ -28,6 +28,8 @@ export interface BrigadeWorkersSliderProps {
         personId: string;
         brigadeId: string;
     } | null>>;
+    isOpenModalOnlyOne: string | null;
+    setIsOpenModalOnlyOne: Dispatch<SetStateAction<string | null>>
 
     // хук useRedirectEmptyCard
     isShouldRedirect: boolean;

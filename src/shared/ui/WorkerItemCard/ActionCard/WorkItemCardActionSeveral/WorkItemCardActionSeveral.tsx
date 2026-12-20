@@ -22,11 +22,12 @@ export function WorkItemCardActionSeveral(
         isOpenModalSeveral,
         setIsOpenModalSeveral,
         arrSelectButton,
-        isActiveSlide
+        isActiveSlide,
+
+        isOpenModalOnlyOne,
+        setIsOpenModalOnlyOne
     }: WorkItemCardActionSeveralProps
 ) {
-
-    const [isOpenModal, onIsOpenModal] = useState<string | null>(null);
 
     const [isOpenModalDetail, onIsOpenModalDetail] = useState<string | null>(null);
 
@@ -88,12 +89,12 @@ export function WorkItemCardActionSeveral(
                                 <button
                                     className={`
                                         ${styles['replaceWorkerItem__selectionButton-button']}
-                                        ${isOpenModal === person.id && styles["replaceWorkerItem__selectionButton-button--selected"]}
+                                        ${isOpenModalOnlyOne === person.id && styles["replaceWorkerItem__selectionButton-button--selected"]}
                                     `}
-                                    onClick={() => onIsOpenModal(isOpenModal === person.id ? null : person.id)}
+                                    onClick={() => setIsOpenModalOnlyOne(isOpenModalOnlyOne === person.id ? null : person.id)}
                                 >
 
-                                    {isOpenModal === person.id ? 'Выбран' : 'Выбрать'}
+                                    {isOpenModalOnlyOne === person.id ? 'Выбран' : 'Выбрать'}
 
                                 </button>
 
@@ -129,12 +130,12 @@ export function WorkItemCardActionSeveral(
 
                         }
 
-                        {(!isButtonSelectCheck && isOpenModal === person.id) &&
+                        {(!isButtonSelectCheck && isOpenModalOnlyOne === person.id) &&
 
                             LayoutFactory.layoutCenterColumn({
 
-                                isOpenModal: isOpenModal === person.id,
-                                onIsOpenModal: (value) => onIsOpenModal(value ? person.id : null),
+                                isOpenModal: isOpenModalOnlyOne === person.id,
+                                onIsOpenModal: (value) => setIsOpenModalOnlyOne(value ? person.id : null),
                                 children: (
 
                                     <ModalFactory.modalReplaceOnlyOne

@@ -34,6 +34,9 @@ interface Props {
         surname: string;
     }[];
     isActiveSlide: boolean;
+
+    isOpenModalOnlyOne: string | null;
+    setIsOpenModalOnlyOne: Dispatch<SetStateAction<string | null>>
 }
 
 export function PeopleList(
@@ -54,7 +57,10 @@ export function PeopleList(
         setIsOpenModalSeveral,
         arrSelectButton,
         setIsApplymodalReplaceSeveral,
-        isActiveSlide
+        isActiveSlide,
+
+        isOpenModalOnlyOne,
+        setIsOpenModalOnlyOne
     }: Props
 ){   
 
@@ -97,6 +103,9 @@ export function PeopleList(
                     arrSelectButton={arrSelectButton}
                     
                     isActiveSlide={isActiveSlide}
+
+                    isOpenModalOnlyOne={isOpenModalOnlyOne}
+                    setIsOpenModalOnlyOne={setIsOpenModalOnlyOne}
                 />
 
             </ul>

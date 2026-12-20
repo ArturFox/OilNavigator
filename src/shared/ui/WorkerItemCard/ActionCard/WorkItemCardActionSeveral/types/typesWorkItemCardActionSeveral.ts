@@ -39,4 +39,7 @@ export interface WorkItemCardActionSeveralProps {
     }[];
     isActiveSlide: boolean;
 
+    isOpenModalOnlyOne: string | null;
+    setIsOpenModalOnlyOne: Dispatch<SetStateAction<string | null>>
+
 }

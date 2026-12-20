@@ -13,6 +13,8 @@ export function useManageOnlyOneWorkItemCards (
     }: Props
 ) {
 
+    const [isOpenModalOnlyOne, setIsOpenModalOnlyOne] = useState<string | null>(null);
+
     const [isApplymodalReplaceOnlyOne, setIsApplymodalReplaceOnlyOne] = useState<{
         personId: string;
         brigadeId: string;
@@ -68,6 +70,7 @@ export function useManageOnlyOneWorkItemCards (
 
             }finally{
                 setIsApplymodalReplaceOnlyOne(null);
+                setIsOpenModalOnlyOne(null)
             }
 
         }
@@ -77,6 +80,8 @@ export function useManageOnlyOneWorkItemCards (
     }, [isApplymodalReplaceOnlyOne]);
 
     return{
-        setIsApplymodalReplaceOnlyOne
+        setIsApplymodalReplaceOnlyOne,
+        isOpenModalOnlyOne,
+        setIsOpenModalOnlyOne
     }
 }

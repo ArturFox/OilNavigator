@@ -55,7 +55,9 @@ export function CoreStaffReplacementPage() {
     // хук для управления ModalReplaceOnlyOne
     const {
 
-        setIsApplymodalReplaceOnlyOne
+        setIsApplymodalReplaceOnlyOne,
+        isOpenModalOnlyOne,
+        setIsOpenModalOnlyOne
 
     } = useManageOnlyOneWorkItemCards({
         refetchData
@@ -222,6 +224,8 @@ export function CoreStaffReplacementPage() {
                 
                 // хук useManageOnlyOneWorkItemCards
                 setIsApplymodalReplaceOnlyOne={setIsApplymodalReplaceOnlyOne}
+                isOpenModalOnlyOne={isOpenModalOnlyOne}
+                setIsOpenModalOnlyOne={setIsOpenModalOnlyOne}
 
                 // хук useRedirectEmptyCard
                 isShouldRedirect={isShouldRedirect}
