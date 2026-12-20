@@ -17,6 +17,7 @@ export interface WorkItemCardActionSeveralProps {
         block: string,
         discharge: number,
         avalibleBlocks: string[];
+        numberBrigade: number | string;
     }[]
 
     brigadesIdAndNumbers: {

@@ -183,7 +183,8 @@ export function WorkItemCardActionSeveral(
                                         job_title: person.job_title,
                                         block: person.block,
                                         discharge: person.discharge,
-                                        avalibleBlocks: person.avalibleBlocks
+                                        avalibleBlocks: person.avalibleBlocks,
+                                        numberBrigade: person.numberBrigade,
                                     })
 
                                 )

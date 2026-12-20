@@ -20,6 +20,7 @@ export function WorkItemCardActioDublicatenOneProblem (
         block,
         discharge,
         avalibleBlocks,
+        numberBrigade,
 
         objectSelectUser,
         onObjectSelectUser,
@@ -27,7 +28,7 @@ export function WorkItemCardActioDublicatenOneProblem (
         redAlarm,
         yellowAlarm,
 
-        howManyDublicatePerson
+        howManyDublicatePerson,
 
     }: WorkItemCardActioDublicatenOneProblemProps
 ){
@@ -165,7 +166,8 @@ export function WorkItemCardActioDublicatenOneProblem (
                             job_title: job_title,
                             block: block,
                             discharge: discharge,
-                            avalibleBlocks: avalibleBlocks
+                            avalibleBlocks: avalibleBlocks,
+                            numberBrigade: numberBrigade
                         })
                     )
                 })

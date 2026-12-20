@@ -67,6 +67,7 @@ export function PeopleList(
         block: person.block,
         discharge: person.discharge,
         avalibleBlocks: person.he_can ?? [],
+        numberBrigade: person.brigade_name?.number_brigade ?? 'Бригада не обнаружена'
     }));
 
     return (

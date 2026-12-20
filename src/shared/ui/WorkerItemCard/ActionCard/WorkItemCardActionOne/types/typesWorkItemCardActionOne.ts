@@ -13,6 +13,7 @@ export interface WorkItemCardActionOneProps {
     block: string;
     discharge: number;
     avalibleBlocks: string[];
+    numberBrigade: number | string;
 
     objectSelectUser: ObjectSelectUser | null;
     onObjectSelectUser: Dispatch<SetStateAction<ObjectSelectUser | null>>;

@@ -2,18 +2,6 @@ type ObjectSelectUser = {
     id: string;
 };
 
-type CurrentWorker = {
-    id: string;
-    name: string;
-    surname: string;
-    otherSurname: string;
-    numberBrigade: number | null;
-    jobTitle: string;
-    block: string;
-    discharge: number;
-    avalibleBlocks: string[];
-}
-
 type NewWorker = {
     id: string;
     name: string;
@@ -30,8 +18,6 @@ type NewWorker = {
 }
 
 export interface WorkerReplaceBlockWithOutProblemsProps {
-
-    currentWorker: CurrentWorker | null;
 
     newWorker: NewWorker | null;
 

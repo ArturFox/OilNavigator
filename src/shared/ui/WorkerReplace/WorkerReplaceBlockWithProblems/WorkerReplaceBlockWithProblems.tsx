@@ -80,7 +80,8 @@ export function WorkerReplaceBlockWithProblems (
                             job_title: currentWorker.jobTitle,
                             block: currentWorker.block,
                             discharge: currentWorker.discharge,
-                            avalibleBlocks: currentWorker.avalibleBlocks
+                            avalibleBlocks: currentWorker.avalibleBlocks,
+                            numberBrigade: currentWorker.numberBrigade ?? 'Бригада не обноружена'
                         })
                     )
                 })

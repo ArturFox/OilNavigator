@@ -17,6 +17,7 @@ export function WorkItemCardActionOne (
         block,
         discharge,
         avalibleBlocks,
+        numberBrigade,
 
         objectSelectUser,
         onObjectSelectUser
@@ -130,7 +131,8 @@ export function WorkItemCardActionOne (
                             job_title: job_title,
                             block: block,
                             discharge: discharge,
-                            avalibleBlocks: avalibleBlocks
+                            avalibleBlocks: avalibleBlocks,
+                            numberBrigade: numberBrigade,
                         })
                     )
                 })
