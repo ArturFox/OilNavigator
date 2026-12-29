@@ -8,7 +8,8 @@ export const PERSON_REPLACED = {
     name: 'Замененные сотрудники'
 }
 
-export const RUSSION_LATER_O = 'О';
+export const RUSSIAN_LETTER_O = 'О';
+export const ENGLISH_LETTER_O = 'O';
 
 export const PERSON_PROBLEMS_RED = {
     VACATION: 'Отпуск',

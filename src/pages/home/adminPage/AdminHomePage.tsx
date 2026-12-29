@@ -14,6 +14,7 @@ import { useBrigadePeopleActions } from "@/pages/Home/adminPage/hooks/useBrigade
 import { sortShiftMap } from "@/global/schedule/scheduleSelectors";
 import { LayoutFactory } from "@/shared/ui/Layout/LayoutFactory";
 import { DetailPersonModal } from "@/shared/ui/Modal/ModalDetail/DetailPersonModal/DetailPersonModal";
+import { ENGLISH_LETTER_O, RUSSIAN_LETTER_O } from "@/global/variables/variablesGlobal";
 
 export function AdminHomePage() {
 
@@ -43,7 +44,7 @@ export function AdminHomePage() {
 
     // отсортировали кто работает 
     const shiftsWhoWorkToday: SortShift[] = shiftsToday?.shifts.filter(
-        s => s.code !== "О"
+        s => s.code !== RUSSIAN_LETTER_O && s.code !== ENGLISH_LETTER_O
     ) ?? [];
 
     // узнаем реальную дату и превращаем в string
@@ -102,10 +103,10 @@ export function AdminHomePage() {
                             weekDay={item.shifts[0]?.weekday ?? ''}
 
                             hasRedAlarm={item.shifts.some(
-                                (s) => s.code !== 'О' && s.code !== 'O' && s.hasRedAlarm
+                                (shift) => shift.code !== RUSSIAN_LETTER_O && shift.code !== ENGLISH_LETTER_O && shift.hasRedAlarm
                             )}
                             hasYellowAlarm={item.shifts.some(
-                                (s) => s.code !== 'О' && s.code !== 'O' && s.hasYellowAlarm
+                                (s) => s.code !== RUSSIAN_LETTER_O && s.code !== ENGLISH_LETTER_O && s.hasYellowAlarm
                             )}
 
                             stringDate={stringDate}
