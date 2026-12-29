@@ -7,7 +7,7 @@ import { personsMapper } from "@/entities/persons/model/selector/selectorPersons
 import type { Persons } from "@/entities/persons/types/persons.dto";
 import { shiftsMapper } from "@/entities/shifts/model/selector/selectorShifts";
 import type { Shift, SortShift, SortShiftDay } from "@/entities/shifts/types/shifts.dto";
-import { NO_BRIGADE } from "@/global/variables/variablesGlobal";
+import { NO_BRIGADE, PERSON_PROBLEMS_RED, PERSON_PROBLEMS_YELLOW } from "@/global/variables/variablesGlobal";
 import { createSelector } from "@reduxjs/toolkit";
 
 
@@ -114,11 +114,34 @@ function toDateKey(d: Date): Date {
 function checkPersonProblems(
   person: Persons,
   currentDateString: string,
-  sevenPlusDaysString: string
 ): Persons {
+
+  
 
   const redAlarm = [...person.redAlarm];
   const yellowAlarm = [...person.yellowAlarm];
+
+  const currentDate = new Date(currentDateString);
+
+  // создаем дату на 7 дней больше
+  const sevenPlusDays = new Date(
+    currentDate.getFullYear(),
+    currentDate.getMonth(),
+    currentDate.getDate() + 7
+  );
+
+  const sevenPlusDaysString = `${sevenPlusDays.getFullYear()}-${String(sevenPlusDays.getMonth()+1).padStart(2,'0')}-${String(sevenPlusDays.getDate()).padStart(2,'0')}`;
+
+  if (person.id === '8049f48a-777c-403a-a0ad-a62c6e52e68a') {
+    console.log('Сотрудник:', {
+        id: person.id,
+        study_start: person.study_start,
+        study_end: person.study_end,
+        yellowAlarm: person.yellowAlarm,
+        currentDateString,
+        sevenPlusDaysString
+    });
+}
 
   if (
     person.vacation_start && 
@@ -126,7 +149,7 @@ function checkPersonProblems(
     currentDateString >= person.vacation_start && 
     currentDateString <= person.vacation_end
   ) {
-    redAlarm.push("Отпуск");
+    redAlarm.push(PERSON_PROBLEMS_RED.VACATION);
   }
 
   if (
@@ -135,7 +158,7 @@ function checkPersonProblems(
     currentDateString >= person.sick_start && 
     currentDateString <= person.sick_end
   ) {
-    redAlarm.push("Больничный");
+    redAlarm.push(PERSON_PROBLEMS_RED.SICK);
   }
 
   if (
@@ -144,7 +167,7 @@ function checkPersonProblems(
     currentDateString >= person.study_start && 
     currentDateString <= person.study_end
   ) {
-    redAlarm.push("Обучение");
+    redAlarm.push(PERSON_PROBLEMS_RED.STUDY);
   }
 
   if (
@@ -152,11 +175,16 @@ function checkPersonProblems(
     person.vacation_start > currentDateString && 
     person.vacation_start <= sevenPlusDaysString
   ) { 
-    yellowAlarm.push("Скоро отпуск");
+    yellowAlarm.push(PERSON_PROBLEMS_YELLOW.VACATION);
   }
 
   if (
-    person.study_start && person.study_start > currentDateString && person.study_start <= sevenPlusDaysString) yellowAlarm.push("Скоро обучение");
+    person.study_start && 
+    person.study_start > currentDateString && 
+    person.study_start <= sevenPlusDaysString
+  ){
+     yellowAlarm.push(PERSON_PROBLEMS_YELLOW.STUDY);
+  }
 
   return { ...person, redAlarm, yellowAlarm };
 
@@ -189,14 +217,6 @@ export const createMonthShift = createSelector(
     // если в календаре 2026-10-18 то и тут будет такая же дата
     const todayDate: Date = new Date();
     const todayDateString = `${todayDate.getFullYear()}-${String(todayDate.getMonth()+1).padStart(2,'0')}-${String(todayDate.getDate()).padStart(2,'0')}`;
-
-    // создаем дату на 7 дней больше
-    const sevenPlusDays = new Date(
-        todayDate.getFullYear(),
-        todayDate.getMonth(),
-        todayDate.getDate() + 7
-    );
-    const sevenPlusDaysString = `${sevenPlusDays.getFullYear()}-${String(sevenPlusDays.getMonth()+1).padStart(2,'0')}-${String(sevenPlusDays.getDate()).padStart(2,'0')}`;
 
     // для бригады составляем на каждый день распиание
     for(let day = 1; day <= daysInMonth; day++){
@@ -348,7 +368,7 @@ export const createMonthShift = createSelector(
         }
 
         const personsStatus: Persons[] = personsOnThisDay.map((person) =>
-          checkPersonProblems(person, currentDateString, sevenPlusDaysString)
+          checkPersonProblems(person, currentDateString)
         );
 
         //для отображения цвета
@@ -439,7 +459,7 @@ export const createMonthShift = createSelector(
 
       // Проверка сотрудников без бригады, есть ли какие-либо ошибки в этот день
       const personsWithoutBrigadeStatus: Persons[] = personsWithoutBrigadeOnThisDay.map((person) =>
-        checkPersonProblems(person, currentDateString, sevenPlusDaysString)
+        checkPersonProblems(person, currentDateString)
       );
 
       const allPeople = [
@@ -465,7 +485,7 @@ export const createMonthShift = createSelector(
       }));
 
       const personsReplacedWithStatus: Persons[] = personsReplaced.map((person) => 
-        checkPersonProblems(person, currentDateString, sevenPlusDaysString)
+        checkPersonProblems(person, currentDateString)
       );
 
 
